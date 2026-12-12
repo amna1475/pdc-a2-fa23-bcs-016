@@ -1,0 +1,12 @@
+
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+data/
+kaggle/
+training_artifacts/
+*.pth
+.ipynb_checkpoints

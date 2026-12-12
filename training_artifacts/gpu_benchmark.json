@@ -1,0 +1,6 @@
+{
+    "benchmark_type": "full_epoch",
+    "one_gpu_epoch_seconds": 955.75,
+    "two_gpu_epoch_seconds": 379.84,
+    "speedup": 2.52
+}

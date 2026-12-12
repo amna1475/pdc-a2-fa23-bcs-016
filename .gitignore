@@ -1,0 +1,35 @@
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Kaggle notebook files
+.ipynb_checkpoints/
+
+# Food-101 dataset (DO NOT upload dataset)
+data/
+kaggle/
+
+# Training checkpoints and temporary files
+*.pth
+*.ckpt
+*.log
+
+# Model files (keep model.pt in GitHub if required for your assignment)
+# app/model.pt
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+app/model.pt
