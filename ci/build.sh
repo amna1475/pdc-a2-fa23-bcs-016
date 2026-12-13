@@ -18,7 +18,7 @@ PORT="${PORT:-8000}"
 W="$WORKSPACE/.work"; rm -rf "$W"; mkdir -p "$W/batch" "$W/ckpt" "$W/out"
 
 # ---- (1) batch file from the latest commit -----------------------------------
-BATCH=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- data/ | grep -E '\.csv$' | tail -1 || true)
+BATCH=$(git diff-tree --no-commit-id --name-only -r --diff-filter=AM HEAD -- data/ | grep -E '\.csv$' | tail -1 || true)
 if [ -z "$BATCH" ]; then echo "No batch file in latest commit - nothing to do."; exit 0; fi
 echo "Batch file: $BATCH"
 
@@ -82,8 +82,25 @@ PY
   docker build -t "$IMAGE:latest" -t "$IMAGE:build-$BUILD_NUMBER" .
   docker push "$IMAGE:latest"
   docker push "$IMAGE:build-$BUILD_NUMBER"
-  docker rm -f food101 food101-api 2>/dev/null || true
+  # free the port whatever the old container is called, keep it for rollback
+  OLD=$(docker ps -q --filter "publish=$PORT" || true)
+  PREV=$(docker inspect -f '{{.Image}}' $OLD 2>/dev/null | head -1 || true)
+  [ -n "$OLD" ] && docker rm -f $OLD >/dev/null
+  docker rm -f food101-api >/dev/null 2>&1 || true
   docker run -d --name food101-api --restart always -p "$PORT:8000" "$IMAGE:latest"
+  ok=0
+  for i in $(seq 1 30); do
+    if curl -sf -m 5 "http://127.0.0.1:$PORT/accuracy" >/dev/null; then ok=1; break; fi
+    sleep 5
+  done
+  if [ "$ok" != 1 ]; then
+    echo "New container failed health check - rolling back"
+    docker logs --tail 30 food101-api || true
+    docker rm -f food101-api >/dev/null 2>&1 || true
+    [ -n "$PREV" ] && docker run -d --name food101-api --restart always -p "$PORT:8000" "$PREV" || true
+    exit 1
+  fi
+  curl -s "http://127.0.0.1:$PORT/accuracy"; echo
   echo "model deployed"
 else
   echo "model rejected"
