@@ -82,8 +82,8 @@ PY
   docker build -t "$IMAGE:latest" -t "$IMAGE:build-$BUILD_NUMBER" .
   docker push "$IMAGE:latest"
   docker push "$IMAGE:build-$BUILD_NUMBER"
-  docker rm -f food101 || true
-  docker run -d --name food101 --restart always -p "$PORT:8000" "$IMAGE:latest"
+  docker rm -f food101 food101-api 2>/dev/null || true
+  docker run -d --name food101-api --restart always -p "$PORT:8000" "$IMAGE:latest"
   echo "model deployed"
 else
   echo "model rejected"
