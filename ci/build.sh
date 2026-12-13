@@ -3,6 +3,7 @@
 # Needs env (Credentials Binding): KAGGLE_API_TOKEN, DOCKERHUB_USER, DOCKERHUB_TOKEN
 set -euo pipefail
 export PATH="$PATH:$HOME/.local/bin"
+command -v kaggle >/dev/null 2>&1 || python3 -m pip install --user -q kaggle || pip3 install --user -q kaggle
 
 KU="${KAGGLE_USERNAME:-amnabibi30}"
 DOCKER_USER="${DOCKER_USER:-$DOCKERHUB_USER}"; DOCKER_TOKEN="${DOCKER_TOKEN:-$DOCKERHUB_TOKEN}"
