@@ -1,6 +1,6 @@
 {
   "id": "amnabibi30/food101-auto-retrain",
-  "title": "Food101 Automatic Retraining",
+  "title": "food101-auto-retrain",
   "code_file": "train.py",
   "language": "python",
   "kernel_type": "script",
