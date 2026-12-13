@@ -9,8 +9,8 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Food-101 dataset (DO NOT upload dataset)
-data/
-kaggle/
+
+
 
 # Training checkpoints and temporary files
 *.pth

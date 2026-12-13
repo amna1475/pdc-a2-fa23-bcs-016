@@ -1,0 +1,19 @@
+{
+  "id": "amnabibi30/food101-auto-retrain",
+  "title": "Food101 Automatic Retraining",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "dansbecker/food-101",
+    "amnabibi30/food101-training-data",
+    "amnabibi30/food101-batch-data",
+    "amnabibi30/food101-checkpoint"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
